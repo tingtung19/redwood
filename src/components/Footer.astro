@@ -1,0 +1,27 @@
+---
+import { site, waLink } from '../data/site';
+---
+
+<footer>
+  <div class="container foot">
+    <div>
+      <span class="logo"><img src={site.logo} alt={site.name} width="150" height="150" loading="lazy" /></span>
+      <p class="muted">{site.tagline}</p>
+    </div>
+    <div>
+      <h3>Lokasi</h3>
+      <p>{site.address}</p>
+    </div>
+    <div>
+      <h3>Jam Buka</h3>
+      <p>{site.hours.label}</p>
+      <h3>Terhubung</h3>
+      <p>
+        <a href={waLink()} target="_blank" rel="noopener">WhatsApp</a> ·
+        <a href={site.instagram} target="_blank" rel="noopener">Instagram</a> ·
+        <a href={site.linktree} target="_blank" rel="noopener">Linktree</a>
+      </p>
+    </div>
+  </div>
+  <div class="container copy">© {new Date().getFullYear()} {site.name}</div>
+</footer>

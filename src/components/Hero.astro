@@ -1,0 +1,21 @@
+---
+import { site } from '../data/site';
+
+// overlay gelap di atas foto agar teks tetap terbaca
+const bg = site.heroImage
+  ? `background-image:linear-gradient(rgb(0 0 0 / .55),rgb(0 0 0 / .6)),url('${site.heroImage}')`
+  : undefined;
+---
+
+<section class="hero dark" id="top" style={bg}>
+  <div class="container">
+    <p class="script">Hangatnya Jogja di</p>
+    <h1>Redwood</h1>
+    <p class="sub">* Kopi &amp; Resto · Sleman *</p>
+    <p class="tag">{site.tagline}</p>
+    <div class="actions">
+      <a class="btn" href="#reservasi">Reservasi Meja</a>
+      <a class="btn ghost" href="#menu">Lihat Menu</a>
+    </div>
+  </div>
+</section>

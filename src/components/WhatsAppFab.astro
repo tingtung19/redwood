@@ -1,0 +1,24 @@
+---
+import { waLink } from '../data/site';
+---
+
+<a
+  class="fab"
+  id="fab"
+  href={waLink('Halo Redwood, saya ingin bertanya/reservasi.')}
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat WhatsApp Redwood"
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg>
+  <span>WhatsApp</span>
+</a>
+
+<script>
+  // sembunyikan saat tombol kirim reservasi terlihat, agar tidak menutupinya
+  const fab = document.getElementById('fab');
+  const submit = document.getElementById('rsv-submit');
+  if (fab && submit) {
+    new IntersectionObserver(([e]) => fab.classList.toggle('away', e.isIntersecting)).observe(submit);
+  }
+</script>

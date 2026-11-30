@@ -1,0 +1,29 @@
+---
+// Ilustrasi garis tipis buatan sendiri, dipakai samar di latar
+const { kind = 'cup', class: cls = '' } = Astro.props;
+---
+
+<svg class={`doodle ${cls}`} viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+  {kind === 'cup' && (
+    <>
+      <path d="M22 54h62v22a26 26 0 0 1-26 26h-10a26 26 0 0 1-26-26Z" />
+      <path d="M84 60h8a10 10 0 0 1 0 20h-9" />
+      <path d="M14 108h78" />
+      <path d="M40 40c-6-8 6-12 0-22M58 40c-6-8 6-12 0-22M76 40c-6-8 6-12 0-22" />
+    </>
+  )}
+  {kind === 'beans' && (
+    <>
+      <ellipse cx="38" cy="40" rx="22" ry="30" transform="rotate(-30 38 40)" />
+      <path d="M22 62c14-12 8-24 28-44" />
+      <ellipse cx="82" cy="78" rx="22" ry="30" transform="rotate(35 82 78)" />
+      <path d="M62 62c14 4 22-6 38 16" />
+    </>
+  )}
+  {kind === 'leaf' && (
+    <>
+      <path d="M20 100C20 50 56 18 104 16c2 48-30 84-84 84Z" />
+      <path d="M20 100C48 70 70 48 98 24M52 70l-16-4M66 54l-4-16M80 40l14 2" />
+    </>
+  )}
+</svg>

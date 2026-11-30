@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+---
+
+<section id="lokasi" class="dark">
+  <div class="container loc">
+    <div>
+      <p class="eyebrow">Lokasi &amp; Jam Buka</p>
+      <h2>Mampir ke Redwood</h2>
+      <p>{site.address}</p>
+      <p><strong>Jam buka:</strong> {site.hours.label}</p>
+      <a class="btn" href={site.mapLink} target="_blank" rel="noopener">Buka di Google Maps</a>
+      <img class="front" src={site.frontImage} alt="Tampak depan Redwood Kopi & Resto dengan papan nama merah" width="333" height="600" loading="lazy" />
+    </div>
+    <iframe class="map" title={`Peta lokasi ${site.name}`} src={site.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>

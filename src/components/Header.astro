@@ -1,0 +1,28 @@
+---
+import { site } from '../data/site';
+---
+
+<div class="topbar">
+  <div class="container">
+    <span>{site.address.split(',').slice(0, 3).join(',')}</span>
+    <span>{site.hours.label}</span>
+    <a href={site.instagram} target="_blank" rel="noopener">@redwood.coffee</a>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container">
+    <nav aria-label="Navigasi utama">
+      <a href="#menu">Menu</a>
+      <a href="#suasana">Suasana</a>
+      <a href="#event">Event</a>
+    </nav>
+    <a class="logo" href="#top" aria-label={`${site.name}, ke atas`}>
+      <img src={site.logo} alt={site.name} width="150" height="150" />
+    </a>
+    <div class="right">
+      <a href="#lokasi">Lokasi</a>
+      <a href="#lowongan">Lowongan</a>
+      <a class="btn" href="#reservasi">Reservasi</a>
+    </div>
+  </div>
+</header>

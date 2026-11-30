@@ -1,0 +1,105 @@
+// Semua konten website ada di sini. Tanda [DUMMY] = belum data resmi klien (lihat CONTENT.md).
+
+export const site = {
+  name: 'Redwood Kopi & Resto',
+  short: 'Redwood',
+  tagline: 'A food experience you will never forget!',
+  description:
+    'Kopi dan masakan Jawa di tengah taman rimbun dan joglo kayu, Maguwoharjo, Sleman, Yogyakarta.',
+  address:
+    'Jl. Beringin Raya No.88, Krodan, Maguwoharjo, Kec. Depok, Kabupaten Sleman, Daerah Istimewa Yogyakarta',
+  // Jam buka dari bio Instagram; satu postingan pihak ketiga menulis 10.00–22.00. Perlu konfirmasi klien.
+  hours: { label: 'Setiap hari, 08.00–22.00', open: '08:00', close: '22:00' },
+  whatsapp: '6281234567890', // [DUMMY]
+  heroImage: '/img/hero.webp',
+  logo: '/img/logo.png',
+  video: '/video/redwood.mp4',
+  frontImage: '/img/tampak-depan.webp',
+  instagram: 'https://www.instagram.com/redwood.coffee/',
+  linktree: 'https://linktr.ee/redwood.kopi.resto',
+  mapEmbed:
+    'https://www.google.com/maps?q=Redwood+Kopi+%26+Resto+Beringin+Raya+Maguwoharjo+Sleman&output=embed',
+  mapLink:
+    'https://www.google.com/maps/search/?api=1&query=Redwood+Kopi+%26+Resto+Beringin+Raya+Maguwoharjo+Sleman',
+};
+
+export const waLink = (text = 'Halo Redwood, saya ingin bertanya.') =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export const about = [
+  'Redwood adalah kopi dan resto dengan interior Jawa yang kental: joglo kayu, lampu hangat, dan taman yang rimbun. Tempat yang nyaman untuk keluarga maupun anak muda.', // [DUMMY]
+  'Kami menyajikan masakan yang akrab di lidah, dari bakmie, sate, sampai nasi liwet di atas daun pisang, ditemani kopi yang diseduh sepanjang hari.', // [DUMMY]
+];
+
+// Harga [DUMMY] kecuali "Paket Hemat Kambing" (Rp 45.000, dari poster promo klien).
+// Nama dan foto menu diambil dari aset klien; deskripsi masih contoh.
+export const menu = [
+  {
+    category: 'Makanan',
+    items: [
+      { name: 'Paket Hemat Kambing', desc: 'Sate bakar, sate goreng, tongseng, atau gule, plus nasi dan es teh atau teh panas.', price: 45000, img: '/img/t-paket-hemat.webp' },
+      { name: 'Sate Klatak', desc: 'Sate kambing tusuk besi khas Yogyakarta, disajikan dengan kuah gule dan nasi.', price: 38000, img: '/img/t-sate-klatak.webp' },
+      { name: 'Sate Kambing Bakar', desc: 'Daging kambing pilihan dibakar dengan bumbu khas, ditemani lalapan.', price: 36000, img: '/img/t-nusantara.webp' },
+      { name: 'Tongseng', desc: 'Gulai kambing berkuah pekat dengan kol, tomat, dan rempah.', price: 34000, img: '/img/t-tongseng.webp' },
+      { name: 'Bakmie Jawa', desc: 'Bakmie kuah ala Jawa dengan telur, sayuran segar, dan tomat.', price: 28000, img: '/img/t-bakmi.webp' },
+      { name: 'Nasi Bakar', desc: 'Nasi berbumbu dibakar dalam daun pisang, dengan lauk pilihan.', price: 30000, img: '/img/t-nasi-bakar.webp' },
+    ],
+  },
+  {
+    category: 'Cemilan',
+    items: [
+      { name: 'Mendoan', desc: 'Tempe tipis goreng setengah matang di atas daun pisang, dengan sambal.', price: 15000, img: '/img/t-mendoan.webp' },
+      { name: 'Pisang Keju', desc: 'Pisang goreng dengan parutan keju, manis dan gurih.', price: 20000, img: '/img/t-pisang-keju.webp' },
+      { name: 'Roti Bakar', desc: 'Roti panggang renyah, teman santai minum kopi.', price: 18000, img: '/img/t-roti-bakar.webp' },
+    ],
+  },
+  {
+    category: 'Minuman',
+    items: [
+      { name: 'Latte', desc: 'Espresso dan susu dengan latte art.', price: 25000, img: '/img/t-latte.webp' },
+      { name: 'Es Kopi Susu Redwood', desc: 'Espresso dituang di atas susu dingin dan es.', price: 24000, img: '/img/t-kopi-susu.webp' },
+    ],
+  },
+];
+
+// Foto dari aset klien
+export const gallery = [
+  { label: 'Dapur kopi & kasir', alt: 'Area kasir dan bar kopi berbalut kayu hangat', src: '/img/g-kasir.webp' },
+  { label: 'Live music', alt: 'Dua musisi akustik tampil di panggung kayu Redwood', src: '/img/g-music.webp' },
+  { label: 'Camping di taman', alt: 'Keluarga berkemah di taman Redwood pada malam hari', src: '/img/g-camping.webp' },
+  { label: 'Menu tradisional', alt: 'Hidangan tradisional dengan teh hangat di meja kayu', src: '/img/g-tradisional.webp' },
+  { label: 'Mesin kopi', alt: 'Penggiling dan mesin kopi di meja kayu', src: '/img/g-mesin-kopi.webp' },
+  { label: 'Kuliner Nusantara', alt: 'Sate kambing bakar, tongseng, dan bakmie godog dalam satu meja', src: '/img/g-nusantara.webp' },
+  { label: 'Es kopi susu', alt: 'Kopi dituang ke atas susu dingin dengan sawah di latar', src: '/img/g-minuman.webp' },
+  { label: 'Secangkir latte', alt: 'Latte art di atas meja kayu dikelilingi dedaunan', src: '/img/g-latte.webp' },
+];
+
+// Tanggal dan jadwal [DUMMY]; foto dari aset klien
+export const events = [
+  { title: 'Live Music Akustik', when: 'Akhir pekan, malam hari', desc: 'Musisi lokal menemani makan malam Anda.', img: '/img/g-music.webp' },
+  { title: 'Camping di Taman', when: 'Tanya jadwal lewat WhatsApp', desc: 'Bermalam bersama keluarga di taman yang asri dan berlampu hangat.', img: '/img/g-camping.webp' },
+  { title: 'Paket Hemat Kambing', when: 'Promo, Rp 45.000', desc: 'Sate atau tongseng plus nasi dan es teh. Cek Instagram untuk promo terbaru.', img: '/img/promo-paket-hemat.webp' },
+  { title: 'Nonton Bareng', when: 'Sesuai jadwal pertandingan', desc: 'Layar besar dan suasana ramai bersama teman dan keluarga.', img: '' },
+];
+
+// [DUMMY] detail lowongan; posisi dari poster "We Are Hiring" di Instagram
+export const careers = {
+  intro: 'Kami sedang mencari tim baru. Datang langsung untuk walk-in interview, atau hubungi kami lewat WhatsApp.',
+  positions: ['Barista', 'Waiter', 'Kitchen Crew'],
+};
+
+// Kutipan pembuka (tulisan sendiri)
+export const quote = 'Satu meja, secangkir kopi, dan cerita yang tak pernah habis.';
+
+// Foto bagian "Kisah Redwood"
+export const storyImages = [
+  { label: 'Pendopo Redwood', alt: 'Pendopo kayu dengan kursi rotan menghadap taman', src: '/img/story-1.webp' },
+  { label: 'Joglo di senja hari', alt: 'Bangunan joglo Redwood dengan lampu hangat saat senja', src: '/img/story-2.webp' },
+];
+
+export const highlights = [
+  { title: 'Joglo Kayu', text: 'Interior Jawa yang kental, hangat, dan penuh ukiran kayu.' },
+  { title: 'Taman Asri', text: 'Rimbun dan teduh, nyaman untuk keluarga maupun nongkrong.' },
+  { title: 'Masakan Nusantara', text: 'Bakmie, sate, nasi liwet, dan jajanan tradisional.' },
+  { title: 'Live Music', text: 'Musik akustik yang menemani malam Anda di akhir pekan.' },
+];

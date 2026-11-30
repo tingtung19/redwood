@@ -1,0 +1,95 @@
+---
+import { site, waLink } from '../data/site';
+
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<section id="reservasi">
+  <div class="container">
+    <p class="eyebrow">Reservasi</p>
+    <h2>Pesan meja Anda</h2>
+    <p>Isi formulir ini dan kami akan membalas lewat WhatsApp atau telepon. Ini permintaan reservasi, belum konfirmasi.</p>
+
+    <form
+      class="form"
+      id="rsv"
+      data-key={key}
+      data-wa={waLink('Halo Redwood, saya ingin reservasi.')}
+      data-open={site.hours.open}
+      data-close={site.hours.close}
+      novalidate
+    >
+      <label class="full">Nama
+        <input name="nama" required maxlength="80" autocomplete="name" />
+      </label>
+      <label>Nomor HP / WhatsApp
+        <input name="hp" type="tel" required pattern="[0-9+ ]{8,16}" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" />
+      </label>
+      <label>Jumlah orang
+        <input name="jumlah" type="number" required min="1" max="50" value="2" inputmode="numeric" />
+      </label>
+      <label>Tanggal
+        <input name="tanggal" id="rsv-date" type="date" required />
+      </label>
+      <label>Jam
+        <input name="jam" type="time" required min={site.hours.open} max="21:00" />
+      </label>
+      <label class="full">Catatan (opsional)
+        <textarea name="catatan" rows="3" maxlength="300"></textarea>
+      </label>
+      <!-- honeypot anti-spam: manusia tidak mengisinya -->
+      <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <div class="full">
+        <button class="btn" id="rsv-submit" type="submit">Kirim Reservasi</button>
+      </div>
+      <p class="status full" id="rsv-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('rsv') as HTMLFormElement;
+  const status = document.getElementById('rsv-status') as HTMLElement;
+  const btn = document.getElementById('rsv-submit') as HTMLButtonElement;
+  const date = document.getElementById('rsv-date') as HTMLInputElement;
+
+  // tanggal lokal hari ini; shortcut: tidak cek jam yang sudah lewat untuk hari ini, tambahkan bila klien minta
+  const d = new Date();
+  date.min = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+  const show = (msg: string, ok: boolean, html = false) => {
+    status.className = 'status full ' + (ok ? 'ok' : 'err');
+    html ? (status.innerHTML = msg) : (status.textContent = msg);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const fd = new FormData(form);
+    if (fd.get('botcheck')) return; // bot
+    const wa = form.dataset.wa;
+    if (!form.dataset.key) {
+      show(`Form belum aktif. <a href="${wa}">Reservasi lewat WhatsApp</a>.`, false, true);
+      return;
+    }
+    fd.append('access_key', form.dataset.key);
+    fd.append('subject', 'Reservasi baru dari website Redwood');
+    fd.append('from_name', 'Website Redwood');
+    btn.disabled = true;
+    show('Mengirim…', true);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      form.reset();
+      show('Terima kasih! Permintaan reservasi terkirim. Kami akan menghubungi Anda segera.', true);
+    } catch {
+      show(`Gagal mengirim. Coba lagi, atau <a href="${wa}">reservasi lewat WhatsApp</a>.`, false, true);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

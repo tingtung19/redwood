@@ -1,0 +1,13 @@
+---
+import Doodle from './Doodle.astro';
+import { quote } from '../data/site';
+---
+
+<section class="quote">
+  <Doodle kind="beans" class="d-left" />
+  <Doodle kind="cup" class="d-right" />
+  <div class="container">
+    <div class="vline" aria-hidden="true"></div>
+    <blockquote>{quote}</blockquote>
+  </div>
+</section>

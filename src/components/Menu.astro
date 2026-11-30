@@ -1,0 +1,47 @@
+---
+import { menu } from '../data/site';
+
+const rupiah = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
+---
+
+<section id="menu" class="dark">
+  <div class="container">
+    <p class="eyebrow">Menu</p>
+    <h2>Pilihan favorit</h2>
+    <div class="tabs">
+      {menu.map((m, i) => (
+        <button type="button" data-tab={m.category} aria-pressed={i === 0 ? 'true' : 'false'}>
+          {m.category}
+        </button>
+      ))}
+    </div>
+    {menu.map((m, i) => (
+      <div class="menu-list" data-panel={m.category} hidden={i !== 0}>
+        {m.items.map((it) => (
+          <article class="mi">
+            {it.img && <img class="thumb" src={it.img} alt="" width="240" height="240" loading="lazy" />}
+            <div class="body">
+              <div class="row">
+                <h3>{it.name}</h3>
+                <span class="dots" aria-hidden="true"></span>
+                <span class="price">{rupiah(it.price)}</span>
+              </div>
+              <p>{it.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+  tabs.forEach((t) =>
+    t.addEventListener('click', () => {
+      tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+      panels.forEach((p) => (p.hidden = p.dataset.panel !== t.dataset.tab));
+    }),
+  );
+</script>

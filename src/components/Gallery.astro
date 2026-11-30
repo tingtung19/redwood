@@ -1,0 +1,18 @@
+---
+import { gallery, site } from '../data/site';
+---
+
+<section id="suasana">
+  <div class="container">
+    <p class="eyebrow">Suasana</p>
+    <h2>Taman, kayu, dan lampu hangat</h2>
+    <div class="gallery">
+      {gallery.map((g) => (
+        <figure class="tile" style="margin:0">
+          {g.src ? <img src={g.src} alt={g.alt} loading="lazy" width="600" height="600" /> : <span>{g.label}</span>}
+        </figure>
+      ))}
+    </div>
+    <video class="clip" src={site.video} controls playsinline preload="none" aria-label="Video suasana Redwood"></video>
+  </div>
+</section>
