@@ -35,6 +35,26 @@ const jsonLd = {
   </head>
   <body>
     <slot />
+    <dialog id="zoom" aria-label="Foto diperbesar">
+      <button type="button" class="zoom-x" aria-label="Tutup">×</button>
+      <img alt="" />
+    </dialog>
+    <script is:inline>
+      // zoom foto: klik atau Enter pada gambar di .tile; Esc, klik latar, atau tombol × menutup
+      (function () {
+        var dlg = document.getElementById('zoom'), big = dlg.querySelector('img');
+        var imgs = document.querySelectorAll('.tile img');
+        function open(img) { big.src = img.currentSrc || img.src; big.alt = img.alt; dlg.showModal(); }
+        imgs.forEach(function (img) {
+          img.tabIndex = 0;
+          img.setAttribute('role', 'button');
+          img.style.cursor = 'zoom-in';
+          img.addEventListener('click', function () { open(img); });
+          img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(img); } });
+        });
+        dlg.addEventListener('click', function () { dlg.close(); });
+      })();
+    </script>
     <script is:inline>
       // animasi muncul saat scroll; dilewati bila pengguna minta gerak dikurangi
       (function () {

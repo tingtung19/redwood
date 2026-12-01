@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import { gallery, storyImages, site } from '../data/site';
+
+const photos = [...storyImages, ...gallery];
+---
+
+<Base>
+  <main>
+    <section id="suasana">
+      <div class="container">
+        <p><a href="/#suasana">← Kembali ke beranda</a></p>
+        <p class="eyebrow">Suasana</p>
+        <h1>Semua suasana Redwood</h1>
+        <div class="all-photos">
+          {photos.map((g) => (
+            <figure class="tile" style="margin:0">
+              <img src={g.src} alt={g.alt} loading="lazy" width="600" height="600" />
+            </figure>
+          ))}
+        </div>
+        <video class="clip" src={site.video} controls playsinline preload="none" aria-label="Video suasana Redwood"></video>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFab />
+</Base>
