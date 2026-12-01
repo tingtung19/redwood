@@ -962,3 +962,28 @@ footer a {
   font-size: 2.2rem;
   cursor: pointer;
 }
+
+/* event: seluruh kartu bisa diklik lewat judul */
+.card-link {
+  color: inherit !important;
+  text-decoration: none;
+}
+
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card-link:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.event-cover {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  margin: 16px 0;
+}

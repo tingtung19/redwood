@@ -1,0 +1,15 @@
+---
+import { events } from '../data/site';
+---
+
+<div class="cards">
+  {events.map((e, i) => (
+    <article class="card">
+      {e.img && <img class="cover" src={e.img} alt="" width="600" height="450" loading="lazy" />}
+      <span class="bignum" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+      <span class="when">{e.when}</span>
+      <h3><a class="card-link" href={`/event/${e.slug}`}>{e.title}</a></h3>
+      <p>{e.desc}</p>
+    </article>
+  ))}
+</div>

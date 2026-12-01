@@ -1,21 +1,12 @@
 ---
-import { events } from '../data/site';
+import EventCards from './EventCards.astro';
 ---
 
 <section id="event" class="dark">
   <div class="container">
     <p class="eyebrow">Event &amp; Live Music</p>
     <h2>Selalu ada yang seru</h2>
-    <div class="cards">
-      {events.map((e, i) => (
-        <article class="card">
-          {e.img && <img class="cover" src={e.img} alt="" width="600" height="450" loading="lazy" />}
-          <span class="bignum" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <span class="when">{e.when}</span>
-          <h3>{e.title}</h3>
-          <p>{e.desc}</p>
-        </article>
-      ))}
-    </div>
+    <EventCards />
+    <p class="menu-dl"><a href="/event">Lihat semua event →</a></p>
   </div>
 </section>

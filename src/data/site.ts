@@ -75,12 +75,12 @@ export const gallery = [
   { label: 'Secangkir latte', alt: 'Latte art di atas meja kayu dikelilingi dedaunan', src: '/img/g-latte.webp' },
 ];
 
-// Tanggal dan jadwal [DUMMY]; foto dari aset klien
+// Tanggal, jadwal, dan `detail` [DUMMY]; foto dari aset klien
 export const events = [
-  { title: 'Live Music Akustik', when: 'Akhir pekan, malam hari', desc: 'Musisi lokal menemani makan malam Anda.', img: '/img/g-music.webp' },
-  { title: 'Camping di Taman', when: 'Tanya jadwal lewat WhatsApp', desc: 'Bermalam bersama keluarga di taman yang asri dan berlampu hangat.', img: '/img/g-camping.webp' },
-  { title: 'Paket Hemat Kambing', when: 'Promo, Rp 45.000', desc: 'Sate atau tongseng plus nasi dan es teh. Cek Instagram untuk promo terbaru.', img: '/img/promo-paket-hemat.webp' },
-  { title: 'Nonton Bareng', when: 'Sesuai jadwal pertandingan', desc: 'Layar besar dan suasana ramai bersama teman dan keluarga.', img: '' },
+  { slug: 'live-music-akustik', title: 'Live Music Akustik', when: 'Akhir pekan, malam hari', desc: 'Musisi lokal menemani makan malam Anda.', detail: 'Duduklah di pendopo atau taman, pesan makanan dan minuman, lalu nikmati penampilan musisi lokal. Jadwal dan nama penampil bisa berubah; tanyakan lewat WhatsApp atau Instagram.', img: '/img/g-music.webp' },
+  { slug: 'camping-di-taman', title: 'Camping di Taman', when: 'Tanya jadwal lewat WhatsApp', desc: 'Bermalam bersama keluarga di taman yang asri dan berlampu hangat.', detail: 'Bermalam di taman Redwood bersama keluarga atau teman. Tanyakan ketersediaan tempat, biaya, dan perlengkapan lewat WhatsApp.', img: '/img/g-camping.webp' },
+  { slug: 'paket-hemat-kambing', title: 'Paket Hemat Kambing', when: 'Promo, Rp 45.000', desc: 'Sate atau tongseng plus nasi dan es teh. Cek Instagram untuk promo terbaru.', detail: 'Paket Rp 45.000: sate bakar/goreng, tongseng, atau gule, plus nasi dan es teh atau teh panas. Periode promo bisa berubah; cek Instagram untuk yang terbaru.', img: '/img/promo-paket-hemat.webp' },
+  { slug: 'nonton-bareng', title: 'Nonton Bareng', when: 'Sesuai jadwal pertandingan', desc: 'Layar besar dan suasana ramai bersama teman dan keluarga.', detail: 'Nonton pertandingan di layar besar sambil makan dan ngopi. Tanyakan pertandingan apa yang diputar dan reservasi tempat lewat WhatsApp.', img: '' },
 ];
 
 // [DUMMY] detail lowongan; posisi dari poster "We Are Hiring" di Instagram

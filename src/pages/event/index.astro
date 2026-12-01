@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventCards from '../../components/EventCards.astro';
+import Footer from '../../components/Footer.astro';
+import WhatsAppFab from '../../components/WhatsAppFab.astro';
+---
+
+<Base>
+  <main>
+    <section id="event" class="dark">
+      <div class="container">
+        <p><a href="/#event">← Kembali ke beranda</a></p>
+        <p class="eyebrow">Event &amp; Live Music</p>
+        <h1>Semua event</h1>
+        <EventCards />
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFab />
+</Base>
