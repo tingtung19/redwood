@@ -1,5 +1,5 @@
 ---
-import { menu } from '../data/site';
+import { menu, site } from '../data/site';
 
 const rupiah = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
 ---
@@ -32,6 +32,9 @@ const rupiah = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
         ))}
       </div>
     ))}
+    <p class="menu-dl">
+      <a class="btn ghost" href={site.menuPdf} download="menu-redwood.pdf">Unduh Buku Menu (PDF)</a>
+    </p>
   </div>
 </section>
 

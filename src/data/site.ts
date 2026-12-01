@@ -19,6 +19,7 @@ export const site = {
   linktree: 'https://linktr.ee/redwood.kopi.resto',
   mapEmbed:
     'https://www.google.com/maps?q=Redwood+Kopi+%26+Resto+Beringin+Raya+Maguwoharjo+Sleman&output=embed',
+  menuPdf: '/menu-redwood.pdf',
   mapLink:
     'https://www.google.com/maps/search/?api=1&query=Redwood+Kopi+%26+Resto+Beringin+Raya+Maguwoharjo+Sleman',
 };

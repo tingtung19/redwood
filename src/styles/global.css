@@ -908,3 +908,8 @@ footer a {
   margin-top: 12px;
   background: #000;
 }
+
+.menu-dl {
+  margin-top: 32px;
+  text-align: right;
+}
