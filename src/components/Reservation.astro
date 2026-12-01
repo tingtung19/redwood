@@ -8,13 +8,13 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
   <div class="container">
     <p class="eyebrow">Reservasi</p>
     <h2>Pesan meja Anda</h2>
-    <p>Isi formulir ini dan kami akan membalas lewat WhatsApp atau telepon. Ini permintaan reservasi, belum konfirmasi.</p>
+    <p>Isi formulir ini, lalu WhatsApp akan terbuka dengan pesan reservasi Anda. Tekan kirim di WhatsApp agar kami menerimanya. Ini permintaan reservasi, belum konfirmasi.</p>
 
     <form
       class="form"
       id="rsv"
       data-key={key}
-      data-wa={waLink('Halo Redwood, saya ingin reservasi.')}
+      data-wa={waLink('')}
       data-open={site.hours.open}
       data-close={site.hours.close}
       novalidate
@@ -71,8 +71,18 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
     const fd = new FormData(form);
     if (fd.get('botcheck')) return; // bot
     const wa = form.dataset.wa;
+    const v = (k: string) => String(fd.get(k) ?? '').trim();
+    const msg = `Halo Redwood, saya ingin reservasi.
+Nama: ${v('nama')}
+HP: ${v('hp')}
+Jumlah: ${v('jumlah')} orang
+Tanggal: ${v('tanggal')}, jam ${v('jam')}` + (v('catatan') ? `
+Catatan: ${v('catatan')}` : '');
+    // dibuka sebelum fetch agar tidak diblokir popup blocker
+    window.open(wa + encodeURIComponent(msg), '_blank', 'noopener');
     if (!form.dataset.key) {
-      show(`Form belum aktif. <a href="${wa}">Reservasi lewat WhatsApp</a>.`, false, true);
+      form.reset();
+      show('WhatsApp dibuka. Tekan kirim di WhatsApp untuk menyelesaikan reservasi.', true);
       return;
     }
     fd.append('access_key', form.dataset.key);
@@ -85,9 +95,9 @@ const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
       form.reset();
-      show('Terima kasih! Permintaan reservasi terkirim. Kami akan menghubungi Anda segera.', true);
+      show('Terima kasih! Permintaan terkirim ke email kami. Jangan lupa tekan kirim di WhatsApp yang terbuka.', true);
     } catch {
-      show(`Gagal mengirim. Coba lagi, atau <a href="${wa}">reservasi lewat WhatsApp</a>.`, false, true);
+      show('Email gagal terkirim, tetapi pesan WhatsApp sudah disiapkan. Tekan kirim di WhatsApp untuk menyelesaikan reservasi.', false);
     } finally {
       btn.disabled = false;
     }
