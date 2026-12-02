@@ -987,3 +987,218 @@ footer a {
   height: auto;
   margin: 16px 0;
 }
+
+/* tombol reservasi lebih menonjol (desktop dan hero) */
+.mi {
+  position: relative;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.btn.xl {
+  min-height: 62px;
+  padding: 0 40px;
+  font-size: 1.6rem;
+  box-shadow: 0 0 0 4px rgb(179 38 30 / 0.3);
+}
+
+.btn.ghost.xl {
+  box-shadow: none;
+}
+
+@media (min-width: 860px) {
+  .site-header .btn.reserve {
+    padding: 14px 34px;
+    font-size: 1.6rem;
+    box-shadow: 0 0 0 4px rgb(179 38 30 / 0.3);
+  }
+}
+
+/* hero: logo dan nama menu andalan jadi sorotan, Redwood lebih kecil */
+.hero .mw-logo {
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.hero .mw-logo img {
+  width: clamp(100px, 22vw, 150px);
+  height: auto;
+  border-radius: 50%;
+}
+
+.hero h1 {
+  font-size: clamp(3.4rem, 13vw, 8rem);
+  margin: 0 0 0.15em;
+}
+
+.hero .place {
+  font: 400 clamp(1.8rem, 6vw, 3rem) var(--font-head);
+  letter-spacing: 0.3em;
+  margin: 0 0 0.2em;
+}
+
+/* item menu yang punya halaman sendiri harus terlihat sebagai tautan */
+.mi h3 .story-link {
+  color: var(--gold) !important;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+/* halaman kisah Bakmi Mbah Wo: timeline */
+.story-page .lead {
+  max-width: 560px;
+  color: rgb(255 251 242 / 0.8);
+}
+
+.timeline {
+  list-style: none;
+  margin: 40px 0;
+  padding: 0;
+  border-left: 2px solid var(--red-soft);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 40px 40px;
+}
+
+.timeline .dot {
+  position: absolute;
+  left: -22px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+}
+
+.timeline .t-year {
+  color: var(--gold);
+  font: 400 1.6rem var(--font-head);
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.timeline h2 {
+  font-size: 1.8rem;
+  margin: 0 0 0.3em;
+}
+
+.timeline img {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin-top: 12px;
+  border-radius: var(--radius);
+}
+
+@media (min-width: 860px) {
+  .timeline .t-body {
+    max-width: 640px;
+  }
+}
+
+@media (min-width: 860px) {
+  .timeline {
+    border-left: 0;
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--red-soft);
+  }
+
+  .timeline li {
+    width: 50%;
+    padding: 0 48px 48px 0;
+    text-align: right;
+  }
+
+  .timeline li:nth-child(even) {
+    margin-left: 50%;
+    padding: 0 0 48px 48px;
+    text-align: left;
+  }
+
+  .timeline .dot {
+    left: auto;
+    right: -21px;
+  }
+
+  .timeline li:nth-child(even) .dot {
+    right: auto;
+    left: -21px;
+  }
+
+  .timeline .t-body {
+    max-width: none;
+  }
+
+  .timeline img {
+    margin-left: auto;
+  }
+
+  .timeline li:nth-child(even) img {
+    margin-left: 0;
+  }
+}
+
+/* nama menu andalan jangan patah satu kata di baris kedua */
+.hero .container {
+  max-width: 1100px;
+}
+
+.hero h1 {
+  text-wrap: balance;
+}
+
+/* judul hero memakai huruf kuas yang paling mirip tulisan di logo Mbah Wo */
+.hero h1 {
+  font-family: var(--font-script);
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.05;
+  font-size: clamp(2.8rem, 10vw, 6.5rem);
+}
+
+/* urutan hero: judul, logo, "Rasakan hangatnya di Redwood" */
+.hero h1 {
+  margin: 0 0 0.3em;
+}
+
+.hero .mw-logo {
+  margin: 0 0 20px;
+}
+
+/* menu header pertama: nama menu andalan dengan font hero, ukuran disesuaikan */
+.site-header nav a.mw-link {
+  font: 400 1.1rem var(--font-script);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--red);
+  white-space: nowrap;
+}
+
+/* judul "Bakmi Djawa Mbah Wo" lebih panjang dari "Kisah Redwood" */
+.s-title {
+  font-size: clamp(3.4rem, 13vw, 7rem);
+}
+
+@media (min-width: 860px) {
+  .s-title {
+    font-size: clamp(4.5rem, 9vw, 8rem);
+  }
+}

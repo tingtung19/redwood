@@ -36,6 +36,13 @@ Harga belum diketahui. **[DUMMY]** untuk semua harga.
 
 Daftar ini hanya dari foto dan caption yang sempat dilihat, bukan menu resmi.
 
+## Bakmi Djawa Mbah Wo (menu andalan, dari review klien Des 2026)
+- Menu paling terkenal; nama ini dianggap lebih menjual daripada "Redwood" sehingga tampil di hero dan menu.
+- Logo: "Bakmie Djawa Mbah Wo, 1960" (`assets/large-logo-bakmi-mbah-wo.jpg`, dipakai sebagai `public/img/logo-mbah-wo.webp`). Hanya tahun **1960** yang pasti.
+- Halaman `/bakmi-mbah-wo`: timeline 9 tahap (1960, 1965, 1972, 1980, 1990, 2000, 2010, 2020, Kini). **Semua judul, teks, dan tahun selain 1960 adalah [DUMMY]**; minta sejarah asli dari klien (siapa Mbah Wo, kapan dan di mana mulai, ciri khas rasa, kapan masuk Redwood) dan foto lama.
+- Harga menu Bakmi Djawa Mbah Wo (Rp 28.000) **[DUMMY]**; foto memakai thumbnail bakmie yang ada.
+- Ejaan resmi: **Bakmi Djawa Mbah Wo** (keputusan klien).
+
 ## Suasana & visual (dari feed)
 - Interior Jawa, dominan kayu, dengan joglo dan atap kayu.
 - Taman rimbun dan asri, dengan lampu hangat saat malam.
@@ -61,6 +68,7 @@ Daftar ini hanya dari foto dan caption yang sempat dilihat, bukan menu resmi.
 - [ ] Izin klien untuk memakai nama, logo, dan foto
 - [ ] Jam buka dikonfirmasi
 - [ ] Menu dan harga resmi
+- [ ] Sejarah asli Bakmi Djawa Mbah Wo (ganti 9 tahap timeline)
 - [ ] Nomor WhatsApp (ganti nomor dummy)
 - [ ] Email tujuan reservasi dan access key layanan form, lalu kirim satu reservasi uji
 - [ ] Koordinat peta dan tautan Google Maps

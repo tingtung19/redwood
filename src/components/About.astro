@@ -1,20 +1,20 @@
 ---
-import { about, storyImages, highlights } from '../data/site';
+import { about, aboutImages, highlights } from '../data/site';
 ---
 
 <section id="tentang" class="story-sec">
   <div class="container">
     <div class="story">
-      <div class="s-img s-img1 tile" style="aspect-ratio:3/4">
-        {storyImages[0].src ? <img src={storyImages[0].src} alt={storyImages[0].alt} loading="lazy" width="600" height="800" /> : <span>{storyImages[0].label}</span>}
+      <div class="s-img s-img1 tile" style="aspect-ratio:1/1">
+        {aboutImages[0].src ? <img src={aboutImages[0].src} alt={aboutImages[0].alt} loading="lazy" width="335" height="340" /> : <span>{aboutImages[0].label}</span>}
       </div>
       <div class="s-text">
-        <p class="eyebrow">Tentang kami</p>
+        <p class="eyebrow">Tentang</p>
         {about.map((p) => <p>{p}</p>)}
       </div>
-      <h2 class="s-title">Kisah<br />Redwood</h2>
+      <h2 class="s-title">Bakmi Djawa<br />Mbah Wo</h2>
       <div class="s-img s-img2 tile" style="aspect-ratio:4/3">
-        {storyImages[1].src ? <img src={storyImages[1].src} alt={storyImages[1].alt} loading="lazy" width="800" height="600" /> : <span>{storyImages[1].label}</span>}
+        {aboutImages[1].src ? <img src={aboutImages[1].src} alt={aboutImages[1].alt} loading="lazy" width="800" height="600" /> : <span>{aboutImages[1].label}</span>}
       </div>
     </div>
 

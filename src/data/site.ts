@@ -28,8 +28,13 @@ export const waLink = (text = 'Halo Redwood, saya ingin bertanya.') =>
   `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 
 export const about = [
-  'Redwood adalah kopi dan resto dengan interior Jawa yang kental: joglo kayu, lampu hangat, dan taman yang rimbun. Tempat yang nyaman untuk keluarga maupun anak muda.', // [DUMMY]
-  'Kami menyajikan masakan yang akrab di lidah, dari bakmie, sate, sampai nasi liwet di atas daun pisang, ditemani kopi yang diseduh sepanjang hari.', // [DUMMY]
+  'Bakmi Djawa Mbah Wo dimasak sejak 1960: bakmie ala Jawa dengan bumbu sederhana yang dijaga dari generasi ke generasi. Kini bisa dinikmati di Redwood, di antara joglo kayu dan taman yang teduh.', // [DUMMY] kecuali tahun 1960 (logo klien)
+];
+
+// Foto bagian "Tentang". Foto Mbah Wo dari aset klien (wahyudi.jpg), dipotong untuk membuang teks dan watermark pihak ketiga.
+export const aboutImages = [
+  { label: 'Mbah Wo', alt: 'Mbah Wo berseragam hijau dan bertopi coklat', src: '/img/mbah-wo.webp' },
+  { label: 'Bakmi Djawa Mbah Wo', alt: 'Semangkuk bakmie kuah dengan telur, tomat, dan cabai hijau', src: '/img/bakmi-mbah-wo.webp' },
 ];
 
 // Harga [DUMMY] kecuali "Paket Hemat Kambing" (Rp 45.000, dari poster promo klien).
@@ -38,6 +43,7 @@ export const menu = [
   {
     category: 'Makanan',
     items: [
+      { name: 'Bakmi Djawa Mbah Wo', desc: 'Bakmie Djawa legendaris sejak 1960. Ketuk untuk membaca kisahnya.', price: 28000, img: '/img/t-bakmi.webp', href: '/bakmi-mbah-wo' }, // harga [DUMMY]
       { name: 'Paket Hemat Kambing', desc: 'Sate bakar, sate goreng, tongseng, atau gule, plus nasi dan es teh atau teh panas.', price: 45000, img: '/img/t-paket-hemat.webp' },
       { name: 'Sate Klatak', desc: 'Sate kambing tusuk besi khas Yogyakarta, disajikan dengan kuah gule dan nasi.', price: 38000, img: '/img/t-sate-klatak.webp' },
       { name: 'Sate Kambing Bakar', desc: 'Daging kambing pilihan dibakar dengan bumbu khas, ditemani lalapan.', price: 36000, img: '/img/t-nusantara.webp' },
@@ -104,3 +110,23 @@ export const highlights = [
   { title: 'Masakan Nusantara', text: 'Bakmie, sate, nasi liwet, dan jajanan tradisional.' },
   { title: 'Live Music', text: 'Musik akustik yang menemani malam Anda di akhir pekan.' },
 ];
+
+// Nama menu andalan, dipakai di hero, menu, dan halaman kisah. Ejaan mengikuti keputusan klien: "Bakmi Djawa Mbah Wo".
+export const signature = { name: 'Bakmi Djawa Mbah Wo', href: '/bakmi-mbah-wo', logo: '/img/logo-mbah-wo.webp' };
+
+// Halaman kisah. Hanya tahun 1960 (dari logo klien) yang pasti; seluruh teks lain [DUMMY], ganti dengan sejarah asli.
+// icon: nama ikon di src/components/Icon.astro
+export const mbahWo = {
+  intro: 'Bakmie Djawa yang dimasak dengan cara lama, dari satu generasi ke generasi berikutnya.', // [DUMMY]
+  steps: [
+    { year: '1960', icon: 'cart', title: 'Mulai dari gerobak kecil', text: 'Mbah Wo mulai berjualan bakmie keliling kampung dengan gerobak sederhana dan sebuah anglo arang.', img: '/img/logo-mbah-wo.webp', alt: 'Logo Bakmie Djawa Mbah Wo, tahun 1960' },
+    { year: '1965', icon: 'fire', title: 'Dimasak di atas bara', text: 'Satu porsi satu wajan, dimasak di atas arang. Aroma bumbunya mulai dikenal tetangga.', img: '', alt: '' },
+    { year: '1972', icon: 'heart', title: 'Bumbu rahasia keluarga', text: 'Resep disempurnakan lewat bumbu dapur yang diracik sendiri setiap pagi, tanpa penyedap berlebih.', img: '/img/t-bakmi.webp', alt: 'Semangkuk bakmie Jawa' },
+    { year: '1980', icon: 'home', title: 'Kedai pertama', text: 'Dari gerobak, Mbah Wo membuka kedai kecil di depan rumah dengan beberapa bangku kayu.', img: '', alt: '' },
+    { year: '1990', icon: 'people', title: 'Pelanggan jadi langganan', text: 'Dari mulut ke mulut, antrean pembeli makin panjang dan datang dari berbagai kota.', img: '/img/g-nusantara.webp', alt: 'Hidangan Nusantara dalam satu meja' },
+    { year: '2000', icon: 'book', title: 'Resep diwariskan', text: 'Anak dan cucu belajar langsung di dapur, supaya rasa yang sama tetap sampai ke meja.', img: '', alt: '' },
+    { year: '2010', icon: 'star', title: 'Dikenal lintas generasi', text: 'Cerita bakmie Mbah Wo diteruskan para pelanggan lama kepada anak dan cucu mereka.', img: '/img/g-tradisional.webp', alt: 'Hidangan tradisional dengan teh hangat' },
+    { year: '2020', icon: 'bowl', title: 'Menjaga rasa, mengikuti zaman', text: 'Tetap dimasak dengan cara lama, tetapi kini bisa dipesan lebih mudah dan disajikan lebih nyaman.', img: '', alt: '' },
+    { year: 'Kini', icon: 'key', title: 'Hadir di Redwood', text: 'Bakmi Djawa Mbah Wo kini bisa dinikmati di joglo dan taman Redwood, Sleman. Silakan reservasi meja.', img: '/img/tampak-depan.webp', alt: 'Tampak depan Redwood Kopi & Resto' },
+  ], // semua tahap [DUMMY] kecuali 1960
+};

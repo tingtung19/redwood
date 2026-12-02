@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFab from '../components/WhatsAppFab.astro';
+import Icon from '../components/Icon.astro';
+import { mbahWo, signature } from '../data/site';
+---
+
+<Base>
+  <main>
+    <section class="dark story-page">
+      <div class="container">
+        <p><a href="/#menu">← Kembali ke menu</a></p>
+        <p class="eyebrow">Kisah di balik semangkuk bakmie</p>
+        <h1>{signature.name}</h1>
+        <p class="lead">{mbahWo.intro}</p>
+        <ol class="timeline">
+          {mbahWo.steps.map((s) => (
+            <li>
+              <span class="dot"><Icon name={s.icon} /></span>
+              <div class="t-body">
+                <p class="t-year">{s.year}</p>
+                <h2>{s.title}</h2>
+                <p>{s.text}</p>
+                {s.img && <img src={s.img} alt={s.alt} width="600" height="400" loading="lazy" />}
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p><a class="btn xl" href="/#reservasi">Reservasi Meja</a></p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <WhatsAppFab />
+</Base>

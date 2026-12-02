@@ -59,11 +59,12 @@ Tema: **Rustic Coffee House**, gaya terinspirasi template Craft Home 6 (ThemeGoo
 
 - Font: Bebas Neue (judul, kapital) dan DM Sans (isi).
 - Bagian krem dan hitam bergantian, dengan tepi tak beraturan ala sapuan kuas (CSS `clip-path`, buatan sendiri).
-- Header: logo bulat di tengah, menu terbagi kiri dan kanan, bar info tipis di atas (alamat, jam buka, Instagram).
+- Header: logo bulat di tengah, menu terbagi kiri dan kanan (menu paling depan: "Bakmi Djawa Mbah Wo", berfont Kaushan Script seperti hero tapi lebih kecil, merah, mengarah ke halaman kisah; hanya tampil di desktop seperti menu lain), bar info tipis di atas (alamat, jam buka, Instagram).
 - Hero: foto penuh dengan overlay gelap bila `heroImage` diisi, kalau kosong memakai gradien gelap.
-- Hero tengah: tulisan skrip (Kaushan Script), judul raksasa "REDWOOD", dan sub-judul berspasi lebar.
+- Hero tengah, berurutan: judul besar "Bakmi Djawa Mbah Wo" (Kaushan Script, font kuas yang paling mirip tulisan di logo; font asli logo tidak bisa dipastikan), logo Mbah Wo (tautan ke halaman kisahnya), tulisan skrip "Rasakan hangatnya di", "REDWOOD" lebih kecil, sub-judul berspasi lebar, tagline, lalu dua tombol. Bakmi Djawa Mbah Wo adalah menu paling dikenal sehingga jadi pusat perhatian.
+- **Reservasi ditonjolkan** (review klien, Des 2026): tujuan utama situs adalah reservasi. Tombol "Reservasi" di header desktop dibuat besar dengan lingkaran cincin merah, dan tombol "Reservasi Meja" dan "Lihat Menu" di hero sama besar (`.btn.xl`), teks di tengah secara horizontal dan vertikal.
 - Kutipan pembuka dengan garis vertikal tipis dan ilustrasi garis samar (biji kopi dan cangkir), buatan sendiri.
-- "Kisah Redwood": dua foto bertumpuk dan judul besar yang menimpa foto (blend `difference`), plus empat poin keunggulan bernomor.
+- "Tentang Bakmi Djawa Mbah Wo": dua foto bertumpuk dan judul besar yang menimpa foto (blend `difference`), plus empat poin keunggulan bernomor.
 - Menu bergaya daftar restoran (nama ..... harga), galeri bergaya masonry, event bernomor besar.
 - Butiran kertas halus di seluruh halaman dan animasi muncul saat scroll (dimatikan bila `prefers-reduced-motion`).
 - Unsur Jawa hadir lewat foto dan teks, bukan palet.
@@ -72,14 +73,20 @@ Tema: **Rustic Coffee House**, gaya terinspirasi template Craft Home 6 (ThemeGoo
 
 ## Struktur halaman
 1. **Hero:** foto suasana, nama, tagline, tombol "Reservasi" dan "Lihat Menu".
-2. **Tentang:** 2–3 paragraf singkat.
-3. **Menu:** tab kategori (Makanan, Minuman), kartu berisi nama, deskripsi, harga.
+2. **Tentang Bakmi Djawa Mbah Wo:** satu paragraf singkat, foto Mbah Wo (dari `assets/wahyudi.jpg`, dipotong untuk membuang teks dan watermark pihak ketiga) dan foto bakmie. Empat poin keunggulan Redwood tetap di bawahnya.
+3. **Menu:** tab kategori (Makanan, Cemilan, Minuman), kartu berisi nama, deskripsi, harga. Item pertama "Bakmi Djawa Mbah Wo" tampil emas, bergaris bawah, dengan panah →, dan menjadi tautan ke halaman `/bakmi-mbah-wo`.
 4. **Suasana:** grid galeri.
 5. **Event & Live Music:** daftar kegiatan.
 6. **Reservasi:** form di atas.
 7. **Lokasi & Jam Buka:** alamat, peta, jam buka.
 8. **Lowongan:** posisi terbuka dan cara melamar.
 9. **Kontak & Footer:** WhatsApp, Instagram, Linktree.
+
+## Halaman Kisah Bakmi Djawa Mbah Wo (`/bakmi-mbah-wo`)
+- Halaman tunggal berisi deskripsi dan sejarah, bentuk timeline vertikal (9 tahap; di desktop zig-zag kiri-kanan): tiap titik punya ikon garis (`Icon.astro`), tahun, judul, teks, dan foto (opsional).
+- Data di `src/data/site.ts` (`mbahWo`, `signature`). Menambah tahap cukup menambah satu objek di `mbahWo.steps`.
+- Dibuka dari item menu "Bakmi Djawa Mbah Wo" dan dari logo di hero. Di akhir halaman ada tombol Reservasi.
+- Ejaan resmi: **Bakmi Djawa Mbah Wo** (keputusan klien), disimpan di `signature.name`.
 
 ## Kebutuhan non-fungsional
 - Tampil benar mulai lebar 360px sampai desktop, tanpa scroll horizontal.

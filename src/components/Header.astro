@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, signature } from '../data/site';
 ---
 
 <div class="topbar">
@@ -12,6 +12,7 @@ import { site } from '../data/site';
 <header class="site-header">
   <div class="container">
     <nav aria-label="Navigasi utama">
+      <a class="mw-link" href={signature.href}>{signature.name}</a>
       <a href="#menu">Menu</a>
       <a href="#suasana">Suasana</a>
       <a href="#event">Event</a>
@@ -22,7 +23,7 @@ import { site } from '../data/site';
     <div class="right">
       <a href="#lokasi">Lokasi</a>
       <a href="#lowongan">Lowongan</a>
-      <a class="btn" href="#reservasi">Reservasi</a>
+      <a class="btn reserve" href="#reservasi">Reservasi</a>
     </div>
   </div>
 </header>

@@ -1,5 +1,5 @@
 ---
-import { site } from '../data/site';
+import { site, signature } from '../data/site';
 
 // overlay gelap di atas foto agar teks tetap terbaca
 const bg = site.heroImage
@@ -9,13 +9,15 @@ const bg = site.heroImage
 
 <section class="hero dark" id="top" style={bg}>
   <div class="container">
-    <p class="script">Hangatnya Jogja di</p>
-    <h1>Redwood</h1>
+    <h1>{signature.name}</h1>
+    <a href={signature.href} class="mw-logo" aria-label={`Kisah ${signature.name}`}><img src={signature.logo} alt="" width="140" height="140" /></a>
+    <p class="script">Rasakan hangatnya di</p>
+    <p class="place">Redwood</p>
     <p class="sub">* Kopi &amp; Resto · Sleman *</p>
     <p class="tag">{site.tagline}</p>
     <div class="actions">
-      <a class="btn" href="#reservasi">Reservasi Meja</a>
-      <a class="btn ghost" href="#menu">Lihat Menu</a>
+      <a class="btn xl" href="#reservasi">Reservasi Meja</a>
+      <a class="btn ghost xl" href="#menu">Lihat Menu</a>
     </div>
   </div>
 </section>

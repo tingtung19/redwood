@@ -22,7 +22,7 @@ const rupiah = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
             {it.img && <img class="thumb" src={it.img} alt="" width="240" height="240" loading="lazy" />}
             <div class="body">
               <div class="row">
-                <h3>{it.name}</h3>
+                <h3>{it.href ? <a class="card-link story-link" href={it.href}>{it.name} <span aria-hidden="true">→</span></a> : it.name}</h3>
                 <span class="dots" aria-hidden="true"></span>
                 <span class="price">{rupiah(it.price)}</span>
               </div>
