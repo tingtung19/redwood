@@ -1,0 +1,85 @@
+---
+import { waLink } from '../data/site';
+
+const key = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<button class="fab fab-saran" id="saran-open" type="button" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/></svg>
+  <span>Beri saran</span>
+</button>
+
+<dialog class="saran" id="saran" aria-labelledby="saran-title">
+  <form class="form" id="saran-form" method="dialog" data-key={key} data-wa={waLink('')} novalidate>
+    <div>
+      <h2 id="saran-title">Beri saran Anda</h2>
+      <p class="sub">Saran Anda membantu kami agar lebih berkembang menjadi lebih baik lagi.</p>
+    </div>
+    <label>Nama
+      <input name="nama" required maxlength="80" autocomplete="name" />
+    </label>
+    <label>Nomor HP
+      <input name="hp" type="tel" required pattern="[0-9+ ]{8,16}" inputmode="tel" autocomplete="tel" placeholder="0812 3456 7890" />
+    </label>
+    <label>Saran / Kritik
+      <textarea name="saran" rows="4" required maxlength="500"></textarea>
+    </label>
+    <input class="hp" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div class="actions">
+      <button class="btn" id="saran-submit" type="submit">Kirim</button>
+      <button class="btn ghost" id="saran-close" type="button">Tutup</button>
+    </div>
+    <p class="status" id="saran-status" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<script>
+  const dlg = document.getElementById('saran') as HTMLDialogElement;
+  const form = document.getElementById('saran-form') as HTMLFormElement;
+  const status = document.getElementById('saran-status') as HTMLElement;
+  const btn = document.getElementById('saran-submit') as HTMLButtonElement;
+  const show = (msg: string, ok: boolean) => {
+    status.className = 'status ' + (ok ? 'ok' : 'err');
+    status.textContent = msg;
+  };
+
+  document.getElementById('saran-open')!.addEventListener('click', () => {
+    status.textContent = '';
+    dlg.showModal();
+  });
+  document.getElementById('saran-close')!.addEventListener('click', () => dlg.close());
+  // klik di luar kotak = tutup
+  dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) return form.reportValidity();
+    const fd = new FormData(form);
+    if (fd.get('botcheck')) return;
+    const v = (k: string) => String(fd.get(k) ?? '').trim();
+    if (!form.dataset.key) {
+      // tanpa access key: kirim lewat WhatsApp
+      const msg = `Halo Redwood, saya ingin memberi saran/kritik.\nNama: ${v('nama')}\nHP: ${v('hp')}\n${v('saran')}`;
+      window.open(form.dataset.wa + encodeURIComponent(msg), '_blank', 'noopener');
+      form.reset();
+      show('WhatsApp dibuka. Tekan kirim di WhatsApp agar saran Anda sampai.', true);
+      return;
+    }
+    fd.append('access_key', form.dataset.key);
+    fd.append('subject', 'Saran/kritik baru dari website Redwood');
+    fd.append('from_name', 'Website Redwood');
+    btn.disabled = true;
+    show('Mengirim…', true);
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      form.reset();
+      show('Terima kasih atas saran Anda!', true);
+    } catch {
+      show('Gagal terkirim. Coba lagi sebentar, atau hubungi kami lewat WhatsApp.', false);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>

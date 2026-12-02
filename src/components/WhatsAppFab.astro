@@ -16,9 +16,9 @@ import { waLink } from '../data/site';
 
 <script>
   // sembunyikan saat tombol kirim reservasi terlihat, agar tidak menutupinya
-  const fab = document.getElementById('fab');
+  const fabs = document.querySelectorAll('.fab');
   const submit = document.getElementById('rsv-submit');
-  if (fab && submit) {
-    new IntersectionObserver(([e]) => fab.classList.toggle('away', e.isIntersecting)).observe(submit);
+  if (submit) {
+    new IntersectionObserver(([e]) => fabs.forEach((f) => f.classList.toggle('away', e.isIntersecting))).observe(submit);
   }
 </script>

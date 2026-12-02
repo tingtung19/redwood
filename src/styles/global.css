@@ -620,7 +620,7 @@ blockquote {
   transform: scale(1.05);
 }
 
-/* event, lowongan */
+/* event */
 .card {
   position: relative;
 }
@@ -807,6 +807,53 @@ footer a {
   text-decoration: none;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.3);
   transition: opacity 0.2s;
+}
+
+.fab-saran {
+  bottom: 84px;
+  border: 2px solid var(--gold);
+  background: var(--ink);
+  color: var(--cream);
+  font: 700 1rem var(--font-body);
+  cursor: pointer;
+}
+
+.saran {
+  width: min(92vw, 480px);
+  padding: 24px;
+  border: 0;
+  border-top: 4px solid var(--red);
+  border-radius: var(--radius);
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.saran::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.saran .form {
+  grid-template-columns: 1fr;
+}
+
+.saran h2 {
+  margin: 0;
+}
+
+.saran .sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.saran .actions {
+  display: flex;
+  gap: 12px;
+}
+
+.saran .ghost {
+  background: transparent;
+  color: var(--ink) !important; /* .btn memaksa teks putih */
+  border: 2px solid var(--ink);
 }
 
 .fab svg {
@@ -1202,3 +1249,57 @@ footer a {
     font-size: clamp(4.5rem, 9vw, 8rem);
   }
 }
+
+/* Ulasan konsumen */
+.reviews {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0 0;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.reviews::-webkit-scrollbar { display: none; }
+.reviews li { flex: 0 0 100%; scroll-snap-align: start; }
+.slider-nav { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+.slide-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font: 400 1.8rem/1 var(--font-body);
+  cursor: pointer;
+}
+.slide-btn:hover:not(:disabled) { background: var(--red); border-color: var(--red); color: var(--cream); }
+.slide-btn:disabled { opacity: 0.35; cursor: default; }
+.slide-btn:focus-visible, .reviews:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.reviews li {
+  position: relative;
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 44px 22px 22px;
+}
+.reviews li::before {
+  content: "\201C";
+  position: absolute;
+  top: 6px;
+  left: 18px;
+  font: 400 4.5rem/1 var(--font-head);
+  color: var(--gold);
+}
+.reviews blockquote {
+  max-width: none;
+  margin: 0 0 1rem;
+  font: 400 1.05rem/1.6 var(--font-body);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.reviews .stars { margin: 0 0 .5rem; color: var(--red); letter-spacing: 0.15em; font-size: 1.1rem; }
+.reviews blockquote { white-space: pre-line; }
+.reviews .who { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.reviews .who strong { display: block; color: var(--ink); font-size: 1rem; }
+@media (min-width: 768px) { .reviews li { flex-basis: calc((100% - 32px) / 3); } }

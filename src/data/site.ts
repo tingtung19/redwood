@@ -3,7 +3,7 @@
 export const site = {
   name: 'Redwood Kopi & Resto',
   short: 'Redwood',
-  tagline: 'A food experience you will never forget!',
+  tagline: 'Semangkuk Bakmi Djawa Enak, Pas Buat Segala Suasana.',
   description:
     'Kopi dan masakan Jawa di tengah taman rimbun dan joglo kayu, Maguwoharjo, Sleman, Yogyakarta.',
   address:
@@ -89,14 +89,8 @@ export const events = [
   { slug: 'nonton-bareng', title: 'Nonton Bareng', when: 'Sesuai jadwal pertandingan', desc: 'Layar besar dan suasana ramai bersama teman dan keluarga.', detail: 'Nonton pertandingan di layar besar sambil makan dan ngopi. Tanyakan pertandingan apa yang diputar dan reservasi tempat lewat WhatsApp.', img: '' },
 ];
 
-// [DUMMY] detail lowongan; posisi dari poster "We Are Hiring" di Instagram
-export const careers = {
-  intro: 'Kami sedang mencari tim baru. Datang langsung untuk walk-in interview, atau hubungi kami lewat WhatsApp.',
-  positions: ['Barista', 'Waiter', 'Kitchen Crew'],
-};
-
 // Kutipan pembuka (tulisan sendiri)
-export const quote = 'Satu meja, secangkir kopi, dan cerita yang tak pernah habis.';
+export const quote = 'Semangkuk bakmi Jawa, dimasak pelan, dinikmati bersama.';
 
 // Foto bagian "Kisah Redwood"
 export const storyImages = [
@@ -130,3 +124,11 @@ export const mbahWo = {
     { year: 'Kini', icon: 'key', title: 'Hadir di Redwood', text: 'Bakmi Djawa Mbah Wo kini bisa dinikmati di joglo dan taman Redwood, Sleman. Silakan reservasi meja.', img: '/img/tampak-depan.webp', alt: 'Tampak depan Redwood Kopi & Resto' },
   ], // semua tahap [DUMMY] kecuali 1960
 };
+
+// Ulasan bintang 5 dari Google Maps (dikutip persis, Des 2026); nama disamarkan 3 huruf depan + ***
+export const reviews = [
+  { name: 'Sul***', when: '3 minggu lalu', text: 'Tempatnya nyaman dan luas, pelayanannya ramah, makanannya enak, cocok untuk kumpul bersama keluarga dan teman terdekat, dan yang paling penting undangan dan jamuannya sangat ramah dan baik, top pokoknya jaya selalu mbah wo👍🏻🔥' },
+  { name: 'Ras***', when: '8 bulan lalu', text: 'Wahh bagus banget tempatnya, makanan jg enakk, nyaman. Rekomen untuk ngajak keluarga makan di sini. Bapaknya jg sangat ramah, semua tamu disapa.\n\nJangan lupa pesan bakmi jowo dan gorengannya, bakwan dan tempe tepung nya bestt!' },
+  { name: 'hen***', when: '6 bulan lalu', text: 'Sy dan keluarga sdh ke 3x nya mampir ke Redwood kopi & resto.  Menu andalan Bakmi jawa the best . Ditambah suasana yg nyaman, asri dan instagramable.' },
+  { name: 'Wim***', when: '2 minggu lalu', text: 'Jangan cuma lewat kalau menemukan tempat ini! Rasanya enak, suasananya nyaman, dan harganya cukup bersahabat. Salah satu tempat makan yang layak banget untuk dicoba. Recommended!' },
+];

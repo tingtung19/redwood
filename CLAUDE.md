@@ -39,7 +39,7 @@ Redwood/
 └── src/
     ├── data/site.ts      semua konten
     ├── styles/global.css token dan gaya dasar
-    ├── components/       Hero, About, Menu, Gallery, Events, Reservation, Location, Careers, Footer, WhatsAppFab
+    ├── components/       Hero, About, Menu, Gallery, Events, Reservation, Location, Reviews, Footer, WhatsAppFab
     ├── layouts/Base.astro
     └── pages/index.astro
 ```

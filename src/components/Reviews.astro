@@ -1,0 +1,43 @@
+---
+import { reviews } from '../data/site';
+---
+
+<section id="ulasan">
+  <div class="container">
+    <p class="eyebrow">Ulasan</p>
+    <h2>Kata mereka yang sudah mampir</h2>
+    <div class="slider">
+    <ul class="reviews" tabindex="0" aria-label="Daftar ulasan, geser ke samping">
+      {reviews.map((r) => (
+        <li>
+          <p class="stars" role="img" aria-label="5 dari 5 bintang">★★★★★</p>
+          <blockquote>{r.text}</blockquote>
+          <p class="who"><strong>{r.name}</strong>{r.when} · Google Maps</p>
+        </li>
+      ))}
+    </ul>
+    <div class="slider-nav">
+      <button type="button" class="slide-btn" data-dir="-1" aria-label="Ulasan sebelumnya">‹</button>
+      <button type="button" class="slide-btn" data-dir="1" aria-label="Ulasan berikutnya">›</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const list = document.querySelector<HTMLElement>('.reviews');
+  const btns = document.querySelectorAll<HTMLButtonElement>('.slide-btn');
+  const sync = () => {
+    if (!list) return;
+    btns[0].disabled = list.scrollLeft < 4;
+    btns[1].disabled = list.scrollLeft + list.clientWidth >= list.scrollWidth - 4;
+  };
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const card = list!.firstElementChild as HTMLElement;
+      list!.scrollBy({ left: Number(b.dataset.dir) * (card.offsetWidth + 16), behavior: 'smooth' });
+    })
+  );
+  list?.addEventListener('scroll', sync, { passive: true });
+  sync();
+</script>

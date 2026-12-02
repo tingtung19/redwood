@@ -5,7 +5,7 @@ Website satu halaman untuk Redwood Kopi & Resto (Sleman, Yogyakarta). Pengunjung
 
 ## Ruang lingkup (v1)
 Termasuk:
-- Satu halaman statis dengan bagian: Hero, Tentang, Menu, Suasana (galeri), Event & Live Music, Reservasi, Lokasi & Jam Buka, Lowongan, Kontak, Footer.
+- Satu halaman statis dengan bagian: Hero, Tentang, Menu, Suasana (galeri), Event & Live Music, Reservasi, Lokasi & Jam Buka, Ulasan, Kontak, Footer.
 - **Form reservasi** yang dikirim ke email klien.
 - **Tombol WhatsApp melayang** di pojok kanan bawah, tampil di semua bagian.
 - Konten dummy yang mudah diganti lewat satu file data.
@@ -79,7 +79,7 @@ Tema: **Rustic Coffee House**, gaya terinspirasi template Craft Home 6 (ThemeGoo
 5. **Event & Live Music:** daftar kegiatan.
 6. **Reservasi:** form di atas.
 7. **Lokasi & Jam Buka:** alamat, peta, jam buka.
-8. **Lowongan:** posisi terbuka dan cara melamar.
+8. **Ulasan:** kutipan ulasan konsumen **[DUMMY]**.
 9. **Kontak & Footer:** WhatsApp, Instagram, Linktree.
 
 ## Halaman Kisah Bakmi Djawa Mbah Wo (`/bakmi-mbah-wo`)
