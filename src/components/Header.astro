@@ -11,6 +11,9 @@ import { site, signature } from '../data/site';
 </div>
 <header class="site-header">
   <div class="container">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Buka menu">
+      <span aria-hidden="true"></span>
+    </button>
     <nav aria-label="Navigasi utama">
       <a class="mw-link" href={signature.href}>{signature.name}</a>
       <a href="#menu">Menu</a>
@@ -26,4 +29,26 @@ import { site, signature } from '../data/site';
       <a class="btn reserve" href="#reservasi">Reservasi</a>
     </div>
   </div>
+  <nav class="mobile-nav" id="mnav" aria-label="Menu" hidden>
+    <a href={signature.href}>{signature.name}</a>
+    <a href="#menu">Menu</a>
+    <a href="#suasana">Suasana</a>
+    <a href="#event">Event</a>
+    <a href="#lokasi">Lokasi</a>
+    <a href="#ulasan">Ulasan</a>
+  </nav>
 </header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const panel = document.getElementById('mnav')!;
+  const set = (open: boolean) => {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  };
+  toggle.addEventListener('click', () => set(panel.hidden));
+  panel.addEventListener('click', (e) => (e.target as HTMLElement).closest('a') && set(false));
+  document.addEventListener('keydown', (e) => e.key === 'Escape' && !panel.hidden && (set(false), toggle.focus()));
+  matchMedia('(min-width: 860px)').addEventListener('change', (e) => e.matches && set(false));
+</script>
